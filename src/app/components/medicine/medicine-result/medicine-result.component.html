@@ -1,0 +1,43 @@
+<section class="medicine-results">
+    <div *ngIf="medicineSearchResults && medicineSearchResults.length > 0" class="medicine-list">
+        <div *ngFor="let medicine of medicineSearchResults" class="medicine-list-item">
+            <img class="medicine-list-item-image" 
+                 [src]="getMedicinePhotoUrl(medicine)" 
+                 [alt]="medicine.name"
+                 (error)="handleImageError($event)">
+            <div class="medicine-details">
+                <h3>{{ medicine.name }}</h3>
+                <p class="medicine-type">Type: {{ medicine.medicineType | medicineTypeLabel }}</p>
+                <p class="medicine-price">Price: €{{ medicine.price | number:'1.2-2' }}</p>
+                <p class="medicine-manufacturer">Manufacturer: {{ medicine.manufacturer }}</p>
+                <p class="medicine-stock" [class.out-of-stock]="medicine.stockQuantity === 0">
+                    Stock: {{ medicine.stockQuantity > 0 ? medicine.stockQuantity + ' units' : 'Out of Stock' }}
+                </p>
+                <p class="medicine-description">
+                    {{ (medicine.description || 'No description available') | slice:0:100 }}{{ (medicine.description && medicine.description.length > 100) ? '...' : '' }}
+                </p>
+            </div>
+            <div class="action-buttons">
+                <ng-container *ngIf="isAdmin; else userView">
+                    <button class="edit-medicine-button" (click)="onEditMedicine(medicine.id)">
+                        Edit Medicine
+                    </button>
+                </ng-container>
+                <ng-template #userView>
+                    <button class="view-details-button" (click)="onViewMedicineDetails(medicine.id)">
+                        View Details
+                    </button>
+                    <button class="purchase-button" 
+                            (click)="onPurchaseMedicine(medicine.id)"
+                            [disabled]="medicine.stockQuantity === 0">
+                        {{ medicine.stockQuantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+                    </button>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+    
+    <div *ngIf="medicineSearchResults && medicineSearchResults.length === 0" class="no-results">
+        <p>No medicines found. Try adjusting your search criteria.</p>
+    </div>
+</section>

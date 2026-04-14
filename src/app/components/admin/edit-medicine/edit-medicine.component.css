@@ -1,0 +1,228 @@
+.find-booking-page {
+    max-width: 50%;
+    margin: 10px auto 60px auto;
+    padding: 20px;
+}
+
+.error-message {
+    text-align: center;
+    color: #b10505;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.success-message {
+    text-align: center;
+    color: #051fb1;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.booking-details {
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.booking-details p {
+    margin: 5px 0;
+}
+
+.booking-details img {
+    max-width: 100%;
+    border-radius: 8px;
+    max-height: 200px;
+    object-fit: cover;
+    margin-top: 10px;
+}
+
+.booking-details .form-group {
+    margin-bottom: 15px;
+}
+
+.booking-details .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.booking-details .form-group input,
+.booking-details .form-group textarea,
+.booking-details .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.booking-details .form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.booking-details .form-group .readonly-input {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.booking-details .form-group .checkbox-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.booking-details .form-group .checkbox-group label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: normal;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.booking-details .form-group .checkbox-group input {
+    width: auto;
+    margin-right: 5px;
+}
+
+.booking-details .form-group .hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+.booking-details .room-photo-preview {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.statistics-section {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.statistics-section p {
+    margin: 8px 0;
+}
+
+.update-button {
+    margin: 10px 0;
+    background-color: #28a745;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+}
+
+.update-button:hover {
+    background-color: #218838;
+}
+
+.delete-button {
+    margin: 10px 0;
+    background-color: #dc3545;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+.back-button {
+    margin: 10px 0;
+    background-color: #6c757d;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+}
+
+.back-button:hover {
+    background-color: #5a6268;
+}
+
+.loading-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+/* Status Classes (for compatibility) */
+.status-pending {
+    background-color: #ffc107;
+    color: #333;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-confirmed {
+    background-color: #28a745;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-cancelled {
+    background-color: #dc3545;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .find-booking-page {
+        max-width: 95%;
+        padding: 10px;
+    }
+    
+    .booking-details {
+        padding: 15px;
+    }
+    
+    .update-button,
+    .delete-button,
+    .back-button {
+        font-size: 16px;
+        padding: 10px;
+    }
+}

@@ -1,0 +1,18 @@
+<nav class="navbar">
+    <div class="navbar-brand">
+        <a routerLink="/home">Medicinal Plants Store</a>
+    </div>
+    <ul class="navbar-ul">
+        <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+        <li><a routerLink="/find-medicine" routerLinkActive="active">Find Medicine</a></li>
+        <li><a routerLink="/medicines" routerLinkActive="active">Medicines</a></li>
+        <li><a routerLink="/find-order" routerLinkActive="active">Find my Order</a></li>
+
+        <li *ngIf="isUser"><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
+        <li *ngIf="isAdmin"><a routerLink="/admin" routerLinkActive="active">Admin</a></li>
+
+        <li *ngIf="!isAuthenticated"><a routerLink="/login" routerLinkActive="active">Login</a></li>
+        <li *ngIf="!isAuthenticated"><a routerLink="/register" routerLinkActive="active">Register</a></li>
+        <li *ngIf="isAuthenticated" (click)="onLogout()">Logout</li>
+    </ul>
+</nav>

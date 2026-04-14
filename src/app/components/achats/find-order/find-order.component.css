@@ -1,0 +1,246 @@
+.find-booking-page {
+    max-width: 50%;
+    margin: 10px auto 60px auto;
+    padding: 20px;
+}
+
+.find-booking-page h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007F86;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-container input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 10px;
+    width: 300px;
+}
+
+.search-container input[type="text"]:focus {
+    outline: none;
+    border-color: #007F86;
+}
+
+.search-container button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007F86;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-container button:hover:not(:disabled) {
+    background-color: rgb(34, 80, 128);
+}
+
+.search-container button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.error-message {
+    text-align: center;
+    color: #b10505;
+    font-weight: 800;
+    font-size: 16px;
+    margin: 20px 0;
+}
+
+.loading-message {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+    margin: 20px 0;
+}
+
+.booking-details {
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.booking-details h3 {
+    color: #007F86;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.booking-details p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.booking-details strong {
+    color: #007F86;
+    min-width: 150px;
+    display: inline-block;
+}
+
+.booking-details img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.medicine-image {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 8px;
+    margin-top: 10px;
+    object-fit: cover;
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+/* Status Badge Styles */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.status-confirmed {
+    background-color: #28a745;
+    color: white;
+}
+
+.status-processing {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.status-shipped {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.status-delivered {
+    background-color: #28a745;
+    color: white;
+}
+
+.status-cancelled {
+    background-color: #dc3545;
+    color: white;
+}
+
+.status-refunded {
+    background-color: #fd7e14;
+    color: white;
+}
+
+.status-paid {
+    background-color: #28a745;
+    color: white;
+}
+
+.status-failed {
+    background-color: #dc3545;
+    color: white;
+}
+
+.status-default {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Order Actions */
+.order-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.cancel-order-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cancel-order-button:hover:not(:disabled) {
+    background-color: #c82333;
+}
+
+.cancel-order-button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.info-message {
+    text-align: center;
+    color: #6c757d;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .find-booking-page {
+        max-width: 95%;
+        margin: 10px auto 40px auto;
+        padding: 15px;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .search-container input[type="text"] {
+        width: 100%;
+        margin-right: 0;
+        box-sizing: border-box;
+    }
+    
+    .search-container button {
+        width: 100%;
+    }
+    
+    .booking-details {
+        padding: 15px;
+    }
+    
+    .booking-details strong {
+        min-width: 120px;
+        display: block;
+        margin-bottom: 5px;
+    }
+    
+    .booking-details p {
+        margin-bottom: 12px;
+    }
+    
+    .cancel-order-button {
+        width: 100%;
+    }
+}

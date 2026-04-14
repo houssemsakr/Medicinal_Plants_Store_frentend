@@ -1,0 +1,294 @@
+.home {
+    margin-bottom: 100px;
+}
+
+.header-banner {
+    position: relative;
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+}
+
+.header-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.overlay-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    text-align: center;
+    width: 80%;
+}
+
+.header-banner h1 {
+    font-size: 50px;
+    color: #f8f3f3;
+    margin-bottom: 10px;
+}
+
+.header-banner h3 {
+    color: #f8f3f3;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #f8f3f3;
+    margin-top: 10px;
+}
+
+.phegon-color {
+    color: #FF7F50;
+}
+
+.view-medicines-home {
+    margin: 15px 0px 0px 4.6rem;
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    color: #FF7F50;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.view-medicines-home:hover {
+    color: #e66a3e;
+}
+
+.home-services {
+    font-weight: 800;
+    color: #007F86;
+    text-align: center;
+    margin: 40px auto 30px auto;
+    font-size: 32px;
+}
+
+.service-section {
+    margin: 0px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.service-card {
+    flex: 1 1 30%;
+    min-width: 280px;
+    margin: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+}
+
+.service-details {
+    flex: 1;
+}
+
+.service-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+    font-weight: 900;
+    color: #007F86;
+}
+
+.service-description {
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Featured Products Section */
+.featured-products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px 60px;
+}
+
+.featured-card {
+    width: 280px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.featured-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.featured-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.featured-details {
+    padding: 15px;
+    text-align: center;
+}
+
+.featured-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.featured-type {
+    font-size: 14px;
+    color: #FF7F50;
+    margin-bottom: 8px;
+}
+
+.featured-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #007F86;
+    margin-bottom: 12px;
+}
+
+.view-details-button {
+    background-color: #007F86;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.view-details-button:hover {
+    background-color: #005f64;
+}
+
+.no-products-message {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+/* Benefits Section */
+.benefits-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 60px 60px 60px;
+}
+
+.benefit-card {
+    flex: 1 1 200px;
+    text-align: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-3px);
+}
+
+.benefit-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.benefit-card h3 {
+    color: #007F86;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.benefit-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-banner h1 {
+        font-size: 28px;
+    }
+    
+    .header-banner h3 {
+        font-size: 20px;
+    }
+    
+    .tagline {
+        font-size: 14px;
+    }
+    
+    .service-section {
+        margin: 20px;
+    }
+    
+    .service-card {
+        flex: 1 1 100%;
+        margin: 10px 0;
+    }
+    
+    .featured-products {
+        margin: 20px;
+        gap: 15px;
+    }
+    
+    .featured-card {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .benefits-section {
+        margin: 20px;
+        gap: 15px;
+    }
+    
+    .benefit-card {
+        flex: 1 1 100%;
+    }
+    
+    .home-services {
+        font-size: 24px;
+    }
+    
+    .view-medicines-home {
+        margin-left: 20px;
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,81 @@
+<div class="all-medicines">
+    <h2>All Medicines</h2>
+    
+    <div class="all-medicine-filter-div">
+        <label>Filter by Medicine Type:</label>
+        <select [value]="selectedMedicineType" (change)="handleMedicineTypeChange($event)">
+            <option value="">All Types</option>
+            <option *ngFor="let type of medicineTypes" [value]="type">
+                {{ type | medicineTypeLabel }}
+            </option>
+        </select>
+    </div>
+    
+    <div class="all-medicine-filter-div">
+        <label>Filter by Availability:</label>
+        <select [value]="selectedAvailability" (change)="handleAvailabilityChange($event)">
+            <option value="">All</option>
+            <option value="available">Available Only</option>
+            <option value="outOfStock">Out of Stock Only</option>
+        </select>
+    </div>
+    
+    <app-medicine-search (searchResult)="handleSearchResult($event)"></app-medicine-search>
+    
+    <!-- Afficher un message si aucun médicament n'est disponible -->
+    <div *ngIf="filteredMedicines && filteredMedicines.length === 0" class="no-medicines-message">
+        <p>No medicines available.</p>
+    </div>
+    
+    <div class="medicines-grid" *ngIf="filteredMedicines && filteredMedicines.length > 0">
+        <div *ngFor="let medicine of currentMedicines" class="medicine-card">
+            <img 
+                [src]="getMedicinePhotoUrl(medicine)" 
+                [alt]="medicine.name"
+                (error)="handleImageError($event)"
+                class="medicine-card-image"
+            />
+            <div class="medicine-card-content">
+                <h3 class="medicine-name">{{ medicine.name }}</h3>
+                <p class="medicine-type-badge">{{ medicine.medicineType | medicineTypeLabel }}</p>
+                <p class="medicine-manufacturer">{{ medicine.manufacturer }}</p>
+                <p class="medicine-price">€{{ medicine.price | number:'1.2-2' }}</p>
+                <p class="medicine-stock" [class.out-of-stock]="medicine.stockQuantity === 0">
+                    <span *ngIf="medicine.stockQuantity > 0">In Stock: {{ medicine.stockQuantity }} units</span>
+                    <span *ngIf="medicine.stockQuantity === 0">Out of Stock</span>
+                </p>
+                <!-- LIGNE CORRIGÉE CI-DESSOUS -->
+                <p class="medicine-description">{{ (medicine.description || '') | slice:0:80 }}{{ (medicine.description || '').length > 80 ? '...' : '' }}</p>
+                <div class="medicine-actions">
+                    <ng-container *ngIf="isAdmin; else userView">
+                        <button class="edit-medicine-btn" (click)="onEditMedicine(medicine.id)">
+                            Edit
+                        </button>
+                        <button class="delete-medicine-btn" (click)="onDeleteMedicine(medicine)">
+                            Delete
+                        </button>
+                    </ng-container>
+                    <ng-template #userView>
+                        <button class="view-details-btn" (click)="onViewMedicineDetails(medicine.id)">
+                            View Details
+                        </button>
+                        <button class="buy-now-btn" 
+                                (click)="onPurchaseMedicine(medicine.id)"
+                                [disabled]="medicine.stockQuantity === 0">
+                            {{ medicine.stockQuantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+                        </button>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Afficher la pagination seulement s'il y a des médicaments -->
+    <app-pagination
+        *ngIf="filteredMedicines && filteredMedicines.length > medicinesPerPage"
+        [roomsPerPage]="medicinesPerPage"
+        [totalRooms]="filteredMedicines.length"
+        [currentPage]="currentPage"
+        (pageChange)="paginate($event)">
+    </app-pagination>
+</div>

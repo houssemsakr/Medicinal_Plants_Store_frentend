@@ -1,0 +1,12 @@
+<div class="pagination-nav">
+    <ul class="pagination-ul">
+        <li *ngFor="let number of pageNumbers" class="pagination-li">
+            <button 
+                (click)="onPaginate(number)" 
+                class="pagination-button"
+                [class.current-page]="currentPage === number">
+                {{ number }}
+            </button>
+        </li>
+    </ul>
+</div>

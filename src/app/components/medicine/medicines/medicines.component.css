@@ -1,0 +1,237 @@
+.all-medicines {
+    margin: 50px 0px 90px 0px;
+    padding: 0 20px;
+}
+
+.all-medicines h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #007F86;
+    font-size: 32px;
+}
+
+.all-medicine-filter-div {
+    margin-left: 2rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    margin-right: 20px;
+}
+
+.all-medicine-filter-div label {
+    font-weight: 800;
+    font-size: 16px;
+    color: #007F86;
+    margin-right: 10px;
+}
+
+.all-medicine-filter-div select {
+    width: auto;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.all-medicine-filter-div select:focus {
+    outline: none;
+    border-color: #007F86;
+}
+
+/* Medicines Grid */
+.medicines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 30px 2rem;
+}
+
+.medicine-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.medicine-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.medicine-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.medicine-card-content {
+    padding: 15px;
+}
+
+.medicine-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.medicine-type-badge {
+    display: inline-block;
+    background-color: #e8f4f5;
+    color: #007F86;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.medicine-manufacturer {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.medicine-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 8px;
+}
+
+.medicine-stock {
+    font-size: 13px;
+    color: #28a745;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.medicine-stock.out-of-stock {
+    color: #dc3545;
+}
+
+.medicine-description {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.medicine-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.edit-medicine-btn,
+.delete-medicine-btn,
+.view-details-btn,
+.buy-now-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: background-color 0.3s;
+}
+
+.edit-medicine-btn {
+    background-color: #007F86;
+    color: white;
+}
+
+.edit-medicine-btn:hover {
+    background-color: #005f64;
+}
+
+.delete-medicine-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-medicine-btn:hover {
+    background-color: #c82333;
+}
+
+.view-details-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.view-details-btn:hover {
+    background-color: #5a6268;
+}
+
+.buy-now-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.buy-now-btn:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+.buy-now-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.no-medicines-message {
+    text-align: center;
+    padding: 60px;
+    color: #666;
+    font-size: 18px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin: 30px 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .all-medicines {
+        margin: 30px 0px 60px 0px;
+        padding: 0 10px;
+    }
+    
+    .all-medicine-filter-div {
+        margin-left: 0;
+        margin-right: 10px;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    .all-medicine-filter-div select {
+        width: 100%;
+        margin-top: 5px;
+    }
+    
+    .medicines-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 20px 0;
+    }
+    
+    .medicine-card-image {
+        height: 180px;
+    }
+    
+    .medicine-actions {
+        flex-direction: column;
+    }
+    
+    .edit-medicine-btn,
+    .delete-medicine-btn,
+    .view-details-btn,
+    .buy-now-btn {
+        width: 100%;
+    }
+    
+    .all-medicines h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}

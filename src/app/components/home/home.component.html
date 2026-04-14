@@ -1,0 +1,121 @@
+<div class="home">
+    <!-- HEADER / BANNER SECTION -->
+    <section>
+        <header class="header-banner">
+            <img src="./assets/images/medicinal-plants-banner.jpg" alt="Medicinal Plants Store" class="header-image" />
+            <div class="overlay"></div>
+            <div class="animated-texts overlay-content">
+                <h1>
+                    Welcome to <span class="phegon-color">HerbalCare</span>
+                </h1><br />
+                <h3>Nature's healing at your doorstep</h3>
+                <p class="tagline">Discover the power of natural remedies for a healthier life</p>
+            </div>
+        </header>
+    </section>
+
+    <!-- SEARCH/FIND MEDICINES SECTION -->
+    <app-medicine-search (searchResult)="onSearchResult($event)"></app-medicine-search>
+    <app-medicine-result [medicineSearchResults]="medicineSearchResults"></app-medicine-result>
+
+    <h4><a class="view-medicines-home" routerLink="/medicines">All Medicines</a></h4>
+
+    <h2 class="home-services">Our <span class="phegon-color">Services</span></h2>
+
+    <!-- SERVICES SECTION -->
+    <section class="service-section">
+        <div class="service-card">
+            <img src="../../../assets/images/fast-delivery.jpg" alt="Fast Delivery" />
+            <div class="service-details">
+                <h3 class="service-title">Fast Delivery</h3>
+                <p class="service-description">Get your herbal remedies delivered to your doorstep within 24-48 hours. Free shipping on orders over €50.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="./assets/images/quality.jpg" alt="Quality Products" />
+            <div class="service-details">
+                <h3 class="service-title">Quality Products</h3>
+                <p class="service-description">All our products are sourced from trusted organic farms and certified herbal manufacturers.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="./assets/images/expert-advice.jpg" alt="Expert Advice" />
+            <div class="service-details">
+                <h3 class="service-title">Expert Advice</h3>
+                <p class="service-description">Our team of herbalists is available to guide you in choosing the right products for your needs.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="./assets/images/natural.jpg" alt="100% Natural" />
+            <div class="service-details">
+                <h3 class="service-title">100% Natural</h3>
+                <p class="service-description">All our products are made from natural ingredients, free from harmful chemicals and additives.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="./assets/images/secure-payment.jpg" alt="Secure Payment" />
+            <div class="service-details">
+                <h3 class="service-title">Secure Payment</h3>
+                <p class="service-description">Shop with confidence using our secure payment system. All transactions are encrypted and protected.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="./assets/images/eco-friendly.jpg" alt="Eco-Friendly" />
+            <div class="service-details">
+                <h3 class="service-title">Eco-Friendly</h3>
+                <p class="service-description">We use sustainable packaging and support environmental conservation efforts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <h2 class="home-services">Featured <span class="phegon-color">Products</span></h2>
+    
+    <div class="featured-products" *ngIf="!isLoadingFeatured && featuredProducts.length > 0">
+        <div *ngFor="let medicine of featuredProducts" class="featured-card">
+            <img 
+                [src]="getMedicinePhotoUrl(medicine)" 
+                [alt]="medicine.name"
+                (error)="handleImageError($event)"
+                class="featured-image"
+            />
+            <div class="featured-details">
+                <h3 class="featured-title">{{ medicine.name }}</h3>
+                <p class="featured-type">{{ medicine.medicineType | medicineTypeLabel }}</p>
+                <p class="featured-price">€{{ medicine.price | number:'1.2-2' }}</p>
+                <button class="view-details-button" (click)="viewMedicineDetails(medicine.id)">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!isLoadingFeatured && featuredProducts.length === 0" class="no-products-message">
+        <p>No featured products available at the moment.</p>
+    </div>
+
+    <!-- BENEFITS SECTION -->
+    <h2 class="home-services">Why Choose <span class="phegon-color">HerbalCare?</span></h2>
+    
+    <section class="benefits-section">
+        <div class="benefit-card">
+            <div class="benefit-icon">🌿</div>
+            <h3>Traditional Wisdom</h3>
+            <p>Rooted in ancient herbal knowledge combined with modern science</p>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">✅</div>
+            <h3>Certified Organic</h3>
+            <p>All products are certified organic and ethically sourced</p>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">💚</div>
+            <h3>Sustainable Practices</h3>
+            <p>Committed to environmentally friendly and sustainable practices</p>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">👩‍⚕️</div>
+            <h3>Expert Support</h3>
+            <p>24/7 customer support from our knowledgeable team</p>
+        </div>
+    </section>
+</div>

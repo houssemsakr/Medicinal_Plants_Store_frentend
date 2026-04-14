@@ -1,0 +1,40 @@
+<section>
+    <div class="search-container">
+        <div class="search-field">
+            <label>Check-in Date</label>
+            <input
+                type="date"
+                [(ngModel)]="startDate"
+                class="date-input"
+                placeholder="Select Check-in Date"
+            />
+        </div>
+        
+        <div class="search-field">
+            <label>Check-out Date</label>
+            <input
+                type="date"
+                [(ngModel)]="endDate"
+                class="date-input"
+                placeholder="Select Check-out Date"
+                [min]="startDate"
+            />
+        </div>
+
+        <div class="search-field">
+            <label>Room Type</label>
+            <select [(ngModel)]="roomType" class="select-input">
+                <option disabled value="">Select Room Type</option>
+                <option *ngFor="let type of roomTypes" [value]="type">
+                    {{ type }}
+                </option>
+            </select>
+        </div>
+        
+        <button class="home-search-button" (click)="handleInternalSearch()">
+            Search Rooms
+        </button>
+    </div>
+    
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+</section>

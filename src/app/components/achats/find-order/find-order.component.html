@@ -1,0 +1,114 @@
+<div class="find-booking-page">
+    <h2>Find Your Order</h2>
+    <div class="search-container">
+        <input
+            required
+            type="text"
+            placeholder="Enter your order ID"
+            [(ngModel)]="orderId"
+            [disabled]="isLoading"
+        />
+        <button (click)="handleSearch()" [disabled]="isLoading">
+            {{ isLoading ? 'Searching...' : 'Find Order' }}
+        </button>
+    </div>
+    
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+    
+    <div *ngIf="isLoading" class="loading-message">Loading order details...</div>
+    
+    <div *ngIf="orderDetails" class="booking-details">
+        <h3>Order Information</h3>
+        <p><strong>Order ID:</strong> {{ orderDetails.id }}</p>
+        <p><strong>Order Date:</strong> {{ orderDetails.orderDate | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p><strong>Status:</strong> 
+            <span [class]="'status-badge status-' + (orderDetails.purchaseStatus || 'UNKNOWN').toLowerCase()">
+                {{ orderDetails.purchaseStatus || 'N/A' }}
+            </span>
+        </p>
+        <p><strong>Payment Status:</strong> 
+            <span [class]="'status-badge status-' + (orderDetails.paymentStatus || 'UNKNOWN').toLowerCase()">
+                {{ orderDetails.paymentStatus || 'N/A' }}
+            </span>
+        </p>
+        <p><strong>Payment Method:</strong> {{ orderDetails.paymentMethod || 'N/A' }}</p>
+        <p *ngIf="orderDetails.trackingNumber"><strong>Tracking Number:</strong> {{ orderDetails.trackingNumber }}</p>
+        <p *ngIf="orderDetails.deliveryDate"><strong>Delivery Date:</strong> {{ orderDetails.deliveryDate | date:'dd/MM/yyyy' }}</p>
+
+        <br />
+        <hr />
+        <br />
+        
+        <h3>Medicine Details</h3>
+        <div *ngIf="orderDetails.medicineDetails; else noMedicineDetails">
+            <p><strong>Medicine Name:</strong> {{ orderDetails.medicineDetails.name }}</p>
+            <p><strong>Type:</strong> {{ orderDetails.medicineDetails.medicineType | medicineTypeLabel }}</p>
+            <p><strong>Reference:</strong> {{ orderDetails.medicineDetails.reference }}</p>
+            <p><strong>Manufacturer:</strong> {{ orderDetails.medicineDetails.manufacturer }}</p>
+            <p><strong>Unit Price:</strong> €{{ orderDetails.unitPrice | number:'1.2-2' }}</p>
+            <p><strong>Quantity:</strong> {{ orderDetails.quantity }}</p>
+            <p><strong>Total Price:</strong> <strong>€{{ orderDetails.totalPrice | number:'1.2-2' }}</strong></p>
+            <p *ngIf="orderDetails.medicineDetails.description"><strong>Description:</strong> {{ orderDetails.medicineDetails.description }}</p>
+            
+            <img 
+                [src]="getMedicinePhotoUrl()" 
+                [alt]="orderDetails.medicineDetails.name"
+                (error)="handleImageError($event)"
+                class="medicine-image"
+            />
+        </div>
+        <ng-template #noMedicineDetails>
+            <p>Medicine details not available</p>
+            <p><strong>Medicine ID:</strong> {{ orderDetails.medicineId }}</p>
+            <p><strong>Unit Price:</strong> €{{ orderDetails.unitPrice | number:'1.2-2' }}</p>
+            <p><strong>Quantity:</strong> {{ orderDetails.quantity }}</p>
+            <p><strong>Total Price:</strong> €{{ orderDetails.totalPrice | number:'1.2-2' }}</p>
+        </ng-template>
+
+        <br />
+        <hr />
+        <br />
+        
+        <h3>Customer Details</h3>
+        <div *ngIf="orderDetails.userDetails; else noUserDetails">
+            <p><strong>Name:</strong> {{ orderDetails.userDetails.firstName }} {{ orderDetails.userDetails.lastName }}</p>
+            <p><strong>Email:</strong> {{ orderDetails.userDetails.email }}</p>
+            <p><strong>Phone Number:</strong> {{ orderDetails.userDetails.phoneNumber }}</p>
+            <p><strong>Username:</strong> {{ orderDetails.userDetails.username }}</p>
+        </div>
+        <ng-template #noUserDetails>
+            <p>User details not available</p>
+            <p><strong>User ID:</strong> {{ orderDetails.userId }}</p>
+        </ng-template>
+
+        <br />
+        <hr />
+        <br />
+        
+        <h3>Delivery Information</h3>
+        <p><strong>Shipping Address:</strong> {{ orderDetails.shippingAddress || 'Not specified' }}</p>
+        <p *ngIf="orderDetails.notes"><strong>Additional Notes:</strong> {{ orderDetails.notes }}</p>
+
+        <br />
+        <hr />
+        <br />
+        
+        <div class="order-actions" *ngIf="canCancelOrder()">
+            <button class="cancel-order-button" (click)="cancelOrder()">
+                Cancel Order
+            </button>
+        </div>
+        
+        <div class="order-actions" *ngIf="!canCancelOrder() && orderDetails.purchaseStatus !== 'CANCELLED' && orderDetails.purchaseStatus !== 'DELIVERED'">
+            <p class="info-message">This order cannot be cancelled at this stage.</p>
+        </div>
+        
+        <div class="order-actions" *ngIf="orderDetails.purchaseStatus === 'CANCELLED'">
+            <p class="info-message">This order has been cancelled.</p>
+        </div>
+        
+        <div class="order-actions" *ngIf="orderDetails.purchaseStatus === 'DELIVERED'">
+            <p class="info-message">This order has been delivered. Thank you for shopping with us!</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,290 @@
+.medicine-details-booking {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 10px 90px 10px;
+    padding: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.booking-success-message {
+    text-align: center;
+    color: #45a049;
+    font-weight: 800;
+    font-size: 16px;
+    background-color: #e8f5e9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    text-align: center;
+    color: #b10505;
+    font-weight: 800;
+    font-size: 16px;
+    background-color: #ffebee;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.medicine-detail-loading {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 20px;
+    color: #666;
+}
+
+.medicine-details-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.medicine-details-info {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.medicine-details-info h3 {
+    color: #007F86;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.medicine-type-badge {
+    display: inline-block;
+    background-color: #e8f4f5;
+    color: #007F86;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.medicine-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.medicine-manufacturer,
+.medicine-reference {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.medicine-stock {
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.medicine-stock.out-of-stock {
+    color: #dc3545;
+}
+
+.medicine-description {
+    color: #555;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* Purchase History */
+.purchase-list {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.purchase-item {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.purchase-number {
+    font-weight: bold;
+    color: #007F86;
+}
+
+.purchase-text {
+    font-style: italic;
+    color: #666;
+    margin-left: 10px;
+}
+
+/* Statistics Section */
+.statistics-section {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.statistics-section h3 {
+    color: #007F86;
+    margin-bottom: 10px;
+}
+
+.statistics-section p {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* Purchase Form */
+.purchase-info {
+    margin-top: 30px;
+    width: 100%;
+}
+
+.buy-now-button,
+.edit-medicine-button,
+.go-back-button,
+.confirm-purchase-button {
+    background-color: #007F86;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.buy-now-button:hover:not(:disabled),
+.edit-medicine-button:hover,
+.go-back-button:hover,
+.confirm-purchase-button:hover:not(:disabled) {
+    background-color: rgb(34, 80, 128);
+}
+
+.buy-now-button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.go-back-button {
+    background-color: #6c757d;
+}
+
+.go-back-button:hover {
+    background-color: #5a6268;
+}
+
+.confirm-purchase-button {
+    background-color: #28a745;
+    margin-top: 15px;
+}
+
+.confirm-purchase-button:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+.purchase-form-container {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.purchase-form-container h3 {
+    color: #007F86;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.detail-search-field {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.detail-search-field:focus {
+    outline: none;
+    border-color: #007F86;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 12px;
+}
+
+.total-price {
+    margin-top: 20px;
+    text-align: center;
+    padding: 15px;
+    background-color: #e8f4f5;
+    border-radius: 8px;
+}
+
+.total-price p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.total-price strong {
+    font-size: 20px;
+    color: #007F86;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .medicine-details-booking {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .medicine-details-image {
+        max-width: 100%;
+    }
+    
+    .medicine-details-info h3 {
+        font-size: 22px;
+    }
+    
+    .medicine-price {
+        font-size: 20px;
+    }
+    
+    .buy-now-button,
+    .edit-medicine-button,
+    .go-back-button,
+    .confirm-purchase-button {
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .purchase-form-container {
+        padding: 15px;
+    }
+}

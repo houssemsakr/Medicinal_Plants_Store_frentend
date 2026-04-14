@@ -1,0 +1,78 @@
+<div class="profile-page">
+    <h2 *ngIf="user">Welcome, {{ user.firstName }} {{ user.lastName }}</h2>
+    
+    <div class="profile-actions">
+        <button class="edit-profile-button" (click)="handleEditProfile()">Edit Profile</button>
+        <button class="logout-button" (click)="handleLogout()">Logout</button>
+    </div>
+    
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+    <p *ngIf="isLoading" class="loading-message">Loading profile...</p>
+    
+    <div *ngIf="user && !isLoading" class="profile-details">
+        <h3>My Profile Details</h3>
+        <p><strong>Name:</strong> {{ user.firstName }} {{ user.lastName }}</p>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone Number:</strong> {{ user.phoneNumber }}</p>
+        <p *ngIf="user.gender"><strong>Gender:</strong> {{ user.gender }}</p>
+        <p *ngIf="user.age"><strong>Age:</strong> {{ user.age }}</p>
+    </div>
+    
+    <div class="bookings-section">
+        <h3>My Order History</h3>
+        <div class="booking-list">
+            <ng-container *ngIf="orders && orders.length > 0; else noOrders">
+                <div *ngFor="let order of orders" class="booking-item">
+                    <p><strong>Order ID:</strong> {{ order.id }}</p>
+                    <p><strong>Order Date:</strong> {{ formatDate(order.orderDate) }}</p>
+                    <p><strong>Status:</strong> 
+                        <span [class]="'status-badge ' + getStatusClass(order.purchaseStatus)">
+                            {{ order.purchaseStatus || 'N/A' }}
+                        </span>
+                    </p>
+                    <p><strong>Payment Status:</strong> 
+                        <span [class]="'status-badge ' + getPaymentStatusClass(order.paymentStatus)">
+                            {{ order.paymentStatus || 'N/A' }}
+                        </span>
+                    </p>
+                    <p><strong>Payment Method:</strong> {{ order.paymentMethod || 'N/A' }}</p>
+                    <p><strong>Medicine:</strong> {{ getMedicineName(order) }}</p>
+                    <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                    <p><strong>Unit Price:</strong> €{{ order.unitPrice | number:'1.2-2' }}</p>
+                    <p><strong>Total Price:</strong> <strong>€{{ order.totalPrice | number:'1.2-2' }}</strong></p>
+                    <p *ngIf="order.trackingNumber"><strong>Tracking Number:</strong> {{ order.trackingNumber }}</p>
+                    <p *ngIf="order.deliveryDate"><strong>Delivery Date:</strong> {{ formatDate(order.deliveryDate) }}</p>
+                    
+                    <!-- Affichage des détails du médicament -->
+                    <div *ngIf="order.medicineDetails" class="room-details-mini">
+                        <p><strong>Medicine Type:</strong> {{ order.medicineDetails.medicineType | medicineTypeLabel }}</p>
+                        <p><strong>Manufacturer:</strong> {{ order.medicineDetails.manufacturer }}</p>
+                        <p><strong>Reference:</strong> {{ order.medicineDetails.reference }}</p>
+                    </div>
+                    
+                    <!-- Image du médicament -->
+                    <img 
+                        [src]="getMedicinePhotoUrl(order)" 
+                        [alt]="getMedicineName(order)"
+                        (error)="handleImageError($event)"
+                        class="room-photo"
+                    />
+                    
+                    <!-- Actions -->
+                    <div class="order-actions">
+                        <button class="view-details-btn" (click)="viewOrderDetails(order.id)">
+                            View Details
+                        </button>
+                        <button *ngIf="canCancelOrder(order)" class="cancel-order-btn" (click)="cancelOrder(order.id)">
+                            Cancel Order
+                        </button>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #noOrders>
+                <p class="no-bookings">No orders found.</p>
+            </ng-template>
+        </div>
+    </div>
+</div>

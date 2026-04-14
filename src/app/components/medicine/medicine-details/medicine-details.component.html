@@ -1,0 +1,120 @@
+<div class="medicine-details-booking">
+    <p *ngIf="showMessage" class="booking-success-message">
+        Order placed successfully! Order ID: {{ orderId }}. A confirmation email has been sent to you.
+    </p>
+    <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </p>
+    
+    <div *ngIf="isLoading" class="medicine-detail-loading">Loading medicine details...</div>
+    <div *ngIf="error" class="medicine-detail-loading">{{ error }}</div>
+    <div *ngIf="!isLoading && !error && medicineDetails">
+        <h2>Medicine Details</h2>
+        <br />
+        
+        <img [src]="getMedicinePhotoUrl()" [alt]="medicineDetails.name" class="medicine-details-image" 
+             (error)="handleImageError($event)" />
+        
+        <div class="medicine-details-info">
+            <h3>{{ medicineDetails.name }}</h3>
+            <p class="medicine-type-badge">{{ medicineDetails.medicineType | medicineTypeLabel }}</p>
+            <p class="medicine-price">Price: €{{ medicineDetails.price | number:'1.2-2' }}</p>
+            <p class="medicine-manufacturer">Manufacturer: {{ medicineDetails.manufacturer }}</p>
+            <p class="medicine-reference">Reference: {{ medicineDetails.reference }}</p>
+            <p class="medicine-stock" [class.out-of-stock]="medicineDetails.stockQuantity === 0">
+                Stock: {{ medicineDetails.stockQuantity > 0 ? medicineDetails.stockQuantity + ' units available' : 'Out of Stock' }}
+            </p>
+            <p class="medicine-description">{{ medicineDetails.description }}</p>
+        </div>
+        
+        <!-- Purchase History Section -->
+        <div *ngIf="purchaseHistory.length > 0">
+            <h3>Purchase History</h3>
+            <ul class="purchase-list">
+                <li *ngFor="let purchase of purchaseHistory; let i = index" class="purchase-item">
+                    <span class="purchase-number">Purchase {{ i + 1 }} </span>
+                    <span class="purchase-text">Date: {{ purchase.orderDate | date:'dd/MM/yyyy' }} </span>
+                    <span class="purchase-text">Quantity: {{ purchase.quantity }} </span>
+                    <span class="purchase-text">Status: {{ purchase.purchaseStatus }}</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Statistics Section -->
+        <div *ngIf="statistics" class="statistics-section">
+            <h3>Sales Statistics</h3>
+            <p><strong>Total Purchases:</strong> {{ statistics.totalPurchasesCount }}</p>
+            <p><strong>Total Quantity Sold:</strong> {{ statistics.totalQuantitySold }}</p>
+            <p><strong>Total Revenue:</strong> €{{ statistics.totalRevenue | number:'1.2-2' }}</p>
+        </div>
+        
+        <div class="purchase-info">
+            <ng-container *ngIf="isAdmin; else userView">
+                <button class="edit-medicine-button" (click)="onEditMedicine()">Edit Medicine</button>
+                <button class="go-back-button" (click)="goBack()">Go Back</button>
+            </ng-container>
+            <ng-template #userView>
+                <button class="buy-now-button" (click)="showPurchaseForm = true" [disabled]="medicineDetails.stockQuantity === 0">
+                    {{ medicineDetails.stockQuantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+                </button>
+                <button class="go-back-button" (click)="goBack()">Go Back</button>
+                
+                <div *ngIf="showPurchaseForm" class="purchase-form-container">
+                    <h3>Place Your Order</h3>
+                    
+                    <div class="form-group">
+                        <label>Quantity:</label>
+                        <input
+                            type="number"
+                            class="detail-search-field"
+                            [(ngModel)]="quantity"
+                            [min]="1"
+                            [max]="medicineDetails.stockQuantity"
+                            (change)="calculateTotalPrice()"
+                        />
+                        <small>Available: {{ medicineDetails.stockQuantity }} units</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Shipping Address:</label>
+                        <textarea
+                            class="detail-search-field"
+                            [(ngModel)]="shippingAddress"
+                            rows="3"
+                            placeholder="Enter your complete shipping address"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method:</label>
+                        <select class="detail-search-field" [(ngModel)]="paymentMethod">
+                            <option value="CREDIT_CARD">Credit Card</option>
+                            <option value="PAYPAL">PayPal</option>
+                            <option value="BANK_TRANSFER">Bank Transfer</option>
+                            <option value="CASH_ON_DELIVERY">Cash on Delivery</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Notes (Optional):</label>
+                        <textarea
+                            class="detail-search-field"
+                            [(ngModel)]="notes"
+                            rows="2"
+                            placeholder="Any special instructions or notes"
+                        ></textarea>
+                    </div>
+                    
+                    <div *ngIf="totalPrice > 0" class="total-price">
+                        <p>Unit Price: €{{ medicineDetails.price | number:'1.2-2' }}</p>
+                        <p>Quantity: {{ quantity }}</p>
+                        <p><strong>Total Price: €{{ totalPrice | number:'1.2-2' }}</strong></p>
+                        <button (click)="confirmPurchase()" class="confirm-purchase-button" [disabled]="!canPurchase">
+                            Confirm Order
+                        </button>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

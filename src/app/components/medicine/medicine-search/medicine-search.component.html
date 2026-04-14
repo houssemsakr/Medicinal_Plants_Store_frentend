@@ -1,0 +1,67 @@
+<section>
+    <div class="search-container">
+        <div class="search-field">
+            <label>Medicine Name</label>
+            <input
+                type="text"
+                [(ngModel)]="medicineName"
+                placeholder="Enter medicine name"
+                class="form-control"
+            />
+        </div>
+        
+        <div class="search-field">
+            <label>Medicine Type</label>
+            <select [(ngModel)]="medicineType" class="form-control">
+                <option value="">All Types</option>
+                <option *ngFor="let type of medicineTypes" [value]="type">
+                    {{ type | medicineTypeLabel }}
+                </option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label>Min Price (€)</label>
+            <input
+                type="number"
+                [(ngModel)]="minPrice"
+                placeholder="Min price"
+                class="form-control"
+                min="0"
+                step="0.01"
+            />
+        </div>
+
+        <div class="search-field">
+            <label>Max Price (€)</label>
+            <input
+                type="number"
+                [(ngModel)]="maxPrice"
+                placeholder="Max price"
+                class="form-control"
+                min="0"
+                step="0.01"
+            />
+        </div>
+
+        <div class="search-field">
+            <label>Manufacturer</label>
+            <input
+                type="text"
+                [(ngModel)]="manufacturer"
+                placeholder="Enter manufacturer name"
+                class="form-control"
+            />
+        </div>
+        
+        <button class="home-search-button" (click)="handleInternalSearch()">
+            Search Medicines
+        </button>
+        
+        <button class="reset-search-button" (click)="resetSearch()">
+            Reset
+        </button>
+    </div>
+    
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+</section>

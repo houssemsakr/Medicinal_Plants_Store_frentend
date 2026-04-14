@@ -1,0 +1,113 @@
+<!-- find-medicine.component.html -->
+<div class="find-medicine-container">
+  <!-- Colonne gauche - Chatbot -->
+  <div class="chatbot-column">
+    <div class="chatbot-header">
+      <h2>🌿 Assistant Jardinier IA</h2>
+      
+    </div>
+    
+    <div class="chat-messages" #chatMessages>
+      <div *ngFor="let msg of messages" class="message" [class.user-message]="msg.isUser" [class.bot-message]="!msg.isUser">
+        <div class="message-avatar">
+          <span *ngIf="!msg.isUser">🤖</span>
+          <span *ngIf="msg.isUser">👤</span>
+        </div>
+        <div class="message-content">
+          <div class="message-text" [innerHTML]="msg.text | nl2br"></div>
+          <div class="message-time">{{ formatTimestamp(msg.timestamp) }}</div>
+        </div>
+      </div>
+      
+      <div *ngIf="isTyping" class="message bot-message typing-indicator">
+        <div class="message-avatar">🤖</div>
+        <div class="message-content">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="chat-input-area">
+      <div class="upload-preview" *ngIf="previewUrl">
+        <img [src]="previewUrl" alt="Preview">
+        <button class="remove-preview" (click)="clearAnalysis()">✕</button>
+        <button class="analyze-btn" (click)="analyzePlant()" [disabled]="isAnalyzing">
+          {{ isAnalyzing ? 'Analyse en cours...' : '🔬 Analyser la plante' }}
+        </button>
+      </div>
+      
+      <div class="input-group">
+        <label class="upload-label">
+          📸
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" hidden>
+        </label>
+        <input 
+          type="text" 
+          [(ngModel)]="userInput" 
+          (keyup.enter)="sendMessage()"
+          placeholder="Décrivez les symptômes ou posez une question..."
+          class="message-input"
+        >
+        <button (click)="sendMessage()" class="send-btn">Envoyer</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Colonne droite - Résultats et médicaments -->
+  <div class="results-column">
+    <!-- Section Diagnostic -->
+    <div *ngIf="analysisResult" class="diagnostic-section">
+      <h3>🔍 Diagnostic</h3>
+      <div class="diagnostic-card">
+        <div class="diagnostic-header">
+          <span class="disease-badge">{{ analysisResult.disease_name }}</span>
+          <span class="confidence-badge">Confiance: {{ analysisResult.confidence }}%</span>
+        </div>
+        <p class="disease-description">{{ analysisResult.description }}</p>
+        <p class="diagnostic-message">{{ analysisResult.message }}</p>
+      </div>
+    </div>
+    
+    <!-- Section Médicaments recommandés -->
+    <div class="medicines-section">
+      <h3>💊 Traitements recommandés</h3>
+      
+      <div *ngIf="recommendedMedicines.length === 0 && !analysisResult" class="empty-state">
+        <div class="empty-icon">🌱</div>
+        <p>Uploader une photo de plante malade pour obtenir des recommandations de traitement</p>
+      </div>
+      
+      <div *ngIf="recommendedMedicines.length === 0 && analysisResult" class="loading-state">
+        <p>Recherche des traitements disponibles...</p>
+      </div>
+      
+      <div class="medicines-grid">
+        <div *ngFor="let medicine of recommendedMedicines" class="medicine-card" (click)="viewMedicineDetails(medicine.id)">
+          <div class="medicine-image">
+            <!-- CORRECTION ICI : Utiliser une méthode au lieu d'une expression inline -->
+            <img [src]="getMedicineImageUrl(medicine)" 
+                 [alt]="medicine.name"
+                 (error)="handleImageError($event)">
+          </div>
+          <div class="medicine-info">
+            <h4>{{ medicine.name }}</h4>
+            <span class="medicine-type">{{ medicine.medicineType | medicineTypeLabel }}</span>
+            <p class="medicine-description">{{ (medicine.description | slice:0:80) }}...</p>
+            <div class="medicine-footer">
+              <span class="price">{{ medicine.price | currency:'EUR' }}</span>
+              <span class="stock" [class.out-of-stock]="!medicine.isAvailable">
+                {{ medicine.isAvailable ? '✓ En stock' : '✗ Rupture' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div *ngIf="recommendedMedicines.length === 0 && analysisResult" class="no-medicines">
+        <p>Aucun médicament trouvé. <a (click)="loadAllMedicines()">Voir tous les médicaments</a></p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+<div class="find-booking-page">
+    <h2>Purchase Order Details</h2>
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+    <p *ngIf="success" class="success-message">{{ success }}</p>
+    
+    <div *ngIf="achatDetails" class="booking-details">
+        <h3>Order Information</h3>
+        <p><strong>Order Number:</strong> {{ achatDetails.id }}</p>
+        <p><strong>Order Date:</strong> {{ achatDetails.orderDate | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p><strong>Status:</strong> 
+            <span [class]="getStatusClass(achatDetails.purchaseStatus)">
+                {{ achatDetails.purchaseStatus }}
+            </span>
+        </p>
+        <p><strong>Payment Status:</strong> 
+            <span [class]="getPaymentStatusClass(achatDetails.paymentStatus)">
+                {{ achatDetails.paymentStatus }}
+            </span>
+        </p>
+        <p><strong>Payment Method:</strong> {{ achatDetails.paymentMethod }}</p>
+        <p *ngIf="achatDetails.trackingNumber"><strong>Tracking Number:</strong> {{ achatDetails.trackingNumber }}</p>
+        <p *ngIf="achatDetails.deliveryDate"><strong>Delivery Date:</strong> {{ achatDetails.deliveryDate | date:'dd/MM/yyyy' }}</p>
+
+        <br />
+        <hr />
+        <br />
+        
+        <h3>Medicine Details</h3>
+        <div *ngIf="achatDetails.medicineDetails; else noMedicineDetails">
+            <p><strong>Medicine Name:</strong> {{ achatDetails.medicineDetails.name }}</p>
+            <p><strong>Type:</strong> {{ achatDetails.medicineDetails.medicineType | medicineTypeLabel }}</p>
+            <p><strong>Reference:</strong> {{ achatDetails.medicineDetails.reference }}</p>
+            <p><strong>Manufacturer:</strong> {{ achatDetails.medicineDetails.manufacturer }}</p>
+            <p><strong>Unit Price:</strong> €{{ achatDetails.unitPrice | number:'1.2-2' }}</p>
+            <p><strong>Quantity:</strong> {{ achatDetails.quantity }}</p>
+            <p><strong>Total Price:</strong> <strong>€{{ achatDetails.totalPrice | number:'1.2-2' }}</strong></p>
+            <p *ngIf="achatDetails.medicineDetails.description"><strong>Description:</strong> {{ achatDetails.medicineDetails.description }}</p>
+            
+            <img 
+                [src]="getMedicinePhotoUrl()" 
+                [alt]="achatDetails.medicineDetails.name"
+                (error)="handleImageError($event)"
+            />
+        </div>
+        <ng-template #noMedicineDetails>
+            <p>Medicine details not available</p>
+            <p><strong>Medicine ID:</strong> {{ achatDetails.medicineId }}</p>
+            <p><strong>Unit Price:</strong> €{{ achatDetails.unitPrice | number:'1.2-2' }}</p>
+            <p><strong>Quantity:</strong> {{ achatDetails.quantity }}</p>
+            <p><strong>Total Price:</strong> €{{ achatDetails.totalPrice | number:'1.2-2' }}</p>
+        </ng-template>
+
+        <br />
+        <hr />
+        <br />
+        
+        <h3>Customer Details</h3>
+        <div *ngIf="achatDetails.userDetails; else noUserDetails">
+            <p><strong>Name:</strong> {{ achatDetails.userDetails.firstName }} {{ achatDetails.userDetails.lastName }}</p>
+            <p><strong>Email:</strong> {{ achatDetails.userDetails.email }}</p>
+            <p><strong>Phone Number:</strong> {{ achatDetails.userDetails.phoneNumber }}</p>
+            <p><strong>Username:</strong> {{ achatDetails.userDetails.username }}</p>
+        </div>
+        <ng-template #noUserDetails>
+            <p>User details not available</p>
+            <p><strong>User ID:</strong> {{ achatDetails.userId }}</p>
+        </ng-template>
+
+        <br />
+        <hr />
+        <br />
+        
+        <h3>Shipping Information</h3>
+        <p><strong>Shipping Address:</strong> {{ achatDetails.shippingAddress }}</p>
+        <p *ngIf="achatDetails.notes"><strong>Additional Notes:</strong> {{ achatDetails.notes }}</p>
+
+        <br />
+        <hr />
+        <br />
+        
+        <!-- Admin Actions -->
+        <div *ngIf="isAdmin()" class="admin-actions">
+            <h3>Admin Actions</h3>
+            
+            <!-- Update Status -->
+            <div class="form-group">
+                <label><strong>Update Order Status:</strong></label>
+                <select [(ngModel)]="selectedStatus" (change)="updateStatus()" class="status-select">
+                    <option *ngFor="let status of availableStatuses" [value]="status">
+                        {{ status }}
+                    </option>
+                </select>
+            </div>
+
+            <!-- Update Payment Status -->
+            <div class="form-group">
+                <label><strong>Update Payment Status:</strong></label>
+                <select [(ngModel)]="selectedPaymentStatus" (change)="updatePaymentStatus()" class="status-select">
+                    <option *ngFor="let status of availablePaymentStatuses" [value]="status">
+                        {{ status }}
+                    </option>
+                </select>
+            </div>
+
+            <!-- Update Tracking Number -->
+            <div class="form-group">
+                <label><strong>Tracking Number:</strong></label>
+                <input 
+                    type="text" 
+                    [(ngModel)]="trackingNumber" 
+                    placeholder="Enter tracking number"
+                    class="tracking-input"
+                />
+                <button (click)="updateTrackingNumber()" class="update-button-small">Update Tracking</button>
+            </div>
+
+            <!-- Update Shipping Address -->
+            <div class="form-group">
+                <label><strong>Shipping Address:</strong></label>
+                <textarea 
+                    [(ngModel)]="shippingAddress" 
+                    rows="3"
+                    placeholder="Enter shipping address"
+                    class="address-input"
+                ></textarea>
+                <button (click)="updateShippingAddress()" class="update-button-small">Update Address</button>
+            </div>
+        </div>
+        
+        <!-- Cancel Order Button (for customers) -->
+        <button
+            *ngIf="!isAdmin() && canCancel()"
+            class="acheive-booking"
+            (click)="cancelOrder()"
+        >
+            Cancel Order
+        </button>
+
+        <!-- Admin Cancel Button -->
+        <button
+            *ngIf="isAdmin() && canCancel()"
+            class="acheive-booking"
+            (click)="cancelOrder()"
+        >
+            Cancel Order
+        </button>
+
+        <!-- Back Button -->
+        <button
+            class="back-button"
+            (click)="goBack()"
+        >
+            Back to Orders
+        </button>
+    </div>
+</div>

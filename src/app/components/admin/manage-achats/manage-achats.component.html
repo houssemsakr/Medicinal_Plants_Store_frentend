@@ -1,0 +1,70 @@
+<div class="bookings-container">
+    <h2>Manage Orders</h2>
+    
+    <div class="search-div">
+        <label>Search by Order ID, Medicine, or Customer:</label>
+        <input
+            type="text"
+            [value]="searchTerm"
+            (input)="onSearchChange($event)"
+            placeholder="Enter order ID, medicine name, or customer name..."
+            [disabled]="isLoading"
+        />
+        <button *ngIf="error" (click)="refreshOrders()" class="refresh-button">
+            Retry
+        </button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-message">
+        <p>Loading orders...</p>
+    </div>
+
+    <div *ngIf="error && !isLoading" class="error-message">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!isLoading && !error && filteredOrders.length === 0" class="no-bookings-message">
+        <p *ngIf="searchTerm">No orders found matching "{{ searchTerm }}"</p>
+        <p *ngIf="!searchTerm">No orders available</p>
+    </div>
+
+    <div class="booking-results" *ngIf="!isLoading && !error && filteredOrders.length > 0">
+        <div *ngFor="let order of currentOrders" class="booking-result-item">
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+            <p><strong>Status:</strong> 
+            <span [class]="'status-badge ' + getStatusClass(order.purchaseStatus)">
+                {{ order.purchaseStatus || 'N/A' }}
+            </span>
+        </p>
+            <p><strong>Payment Status:</strong> 
+                <span [class]="'status-badge ' + getPaymentStatusClass(order.paymentStatus)">
+                    {{ order.paymentStatus || 'N/A' }}
+                </span>
+            </p>
+            <p><strong>Payment Method:</strong> {{ order.paymentMethod || 'N/A' }}</p>
+            <p><strong>Order Date:</strong> {{ order.orderDate | date:'dd/MM/yyyy HH:mm' }}</p>
+            <p><strong>Medicine:</strong> {{ order.medicineDetails?.name || order.medicineId }}</p>
+            <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+            <p><strong>Unit Price:</strong> €{{ order.unitPrice | number:'1.2-2' }}</p>
+            <p><strong>Total Price:</strong> <strong>€{{ order.totalPrice | number:'1.2-2' }}</strong></p>
+            <p *ngIf="order.trackingNumber"><strong>Tracking:</strong> {{ order.trackingNumber }}</p>
+            <p *ngIf="order.deliveryDate"><strong>Delivery Date:</strong> {{ order.deliveryDate | date:'dd/MM/yyyy' }}</p>
+            <p *ngIf="order.shippingAddress"><strong>Shipping Address:</strong> {{ order.shippingAddress }}</p>
+            <button
+                class="edit-room-button"
+                (click)="navigateToEditOrder(order.id)"
+                [disabled]="!order.id"
+            >
+                Manage Order
+            </button>
+        </div>
+    </div>
+
+    <app-pagination
+        *ngIf="!isLoading && !error && filteredOrders.length > ordersPerPage"
+        [roomsPerPage]="ordersPerPage"
+        [totalRooms]="filteredOrders.length"
+        [currentPage]="currentPage"
+        (pageChange)="paginate($event)">
+    </app-pagination>
+</div>

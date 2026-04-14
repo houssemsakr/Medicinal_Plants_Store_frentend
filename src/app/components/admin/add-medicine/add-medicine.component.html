@@ -1,0 +1,128 @@
+<div class="edit-room-container">
+    <h2>Add New Medicine</h2>
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+    <p *ngIf="success" class="success-message">{{ success }}</p>
+    
+    <div class="edit-room-form">
+        <!-- Photo upload -->
+        <div class="form-group">
+            <label>Medicine Photo</label>
+            <img *ngIf="preview" [src]="preview" alt="Medicine Preview" class="room-photo-preview" />
+            <input
+                type="file"
+                name="medicinePhoto"
+                (change)="handleFileChange($event)"
+                accept="image/*"
+            />
+            <small *ngIf="!file" class="hint">Optional: Upload a photo of the medicine</small>
+        </div>
+
+        <!-- Medicine Name -->
+        <div class="form-group">
+            <label>Medicine Name *</label>
+            <input
+                type="text"
+                name="name"
+                [(ngModel)]="medicineDetails.name"
+                placeholder="e.g., Aloe Vera Extract, Neem Oil"
+                required
+            />
+        </div>
+
+        <!-- Medicine Type -->
+        <div class="form-group">
+            <label>Medicine Type *</label>
+            <select (change)="handleMedicineTypeChange($event)" [value]="medicineDetails.medicineType">
+                <option value="">Select a medicine type</option>
+                <option *ngFor="let type of medicineTypes" [value]="type">{{ type | medicineTypeLabel }}</option>
+                <option value="new">Other (please specify)</option>
+            </select>
+            <input
+                *ngIf="newMedicineType"
+                type="text"
+                name="medicineType"
+                placeholder="Enter new medicine type"
+                [(ngModel)]="medicineDetails.medicineType"
+            />
+        </div>
+
+        <!-- Reference -->
+        <div class="form-group">
+            <label>Reference *</label>
+            <input
+                type="text"
+                name="reference"
+                [(ngModel)]="medicineDetails.reference"
+                placeholder="e.g., MED-001, HERB-2024-001"
+                required
+            />
+            <small class="hint">Unique identifier for the medicine</small>
+        </div>
+
+        <!-- Manufacturer -->
+        <div class="form-group">
+            <label>Manufacturer *</label>
+            <input
+                type="text"
+                name="manufacturer"
+                [(ngModel)]="medicineDetails.manufacturer"
+                placeholder="e.g., Herbal Labs, Nature's Care"
+                required
+            />
+        </div>
+
+        <!-- Price -->
+        <div class="form-group">
+            <label>Price (€) *</label>
+            <input
+                type="number"
+                name="price"
+                [(ngModel)]="medicineDetails.price"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+            />
+        </div>
+
+        <!-- Stock Quantity -->
+        <div class="form-group">
+            <label>Stock Quantity *</label>
+            <input
+                type="number"
+                name="stockQuantity"
+                [(ngModel)]="medicineDetails.stockQuantity"
+                min="0"
+                step="1"
+                placeholder="0"
+                required
+            />
+            <small class="hint">Initial stock quantity available</small>
+        </div>
+
+        <!-- Availability -->
+        <div class="form-group">
+            <label>Availability</label>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" [(ngModel)]="medicineDetails.isAvailable"> Available for sale
+                </label>
+            </div>
+            <small class="hint">Uncheck to mark as out of stock</small>
+        </div>
+
+        <!-- Medicine Description -->
+        <div class="form-group">
+            <label>Description *</label>
+            <textarea
+                name="description"
+                [(ngModel)]="medicineDetails.description"
+                rows="4"
+                placeholder="Describe the medicine: benefits, usage instructions, ingredients, etc."
+                required
+            ></textarea>
+        </div>
+
+        <button class="update-button" (click)="addMedicine()">Add Medicine</button>
+    </div>
+</div>

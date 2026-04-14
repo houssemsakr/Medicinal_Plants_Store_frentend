@@ -1,0 +1,127 @@
+.find-booking-page {
+    max-width: 50%;
+    margin: 10px auto 60px auto;
+    padding: 20px;
+}
+
+.error-message {
+    text-align: center;
+    color: #b10505;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.success-message {
+    text-align: center;
+    color: #051fb1;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.booking-details {
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.booking-details p {
+    margin: 5px 0;
+}
+
+.booking-details img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.acheive-booking {
+    margin: 10px auto;
+    background-color: rgb(164, 16, 16);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+}
+
+.acheive-booking:hover {
+    background-color: rgb(79, 14, 14);
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+/* Ajoutez ces styles à la fin de votre fichier CSS existant */
+
+.status-pending {
+    background-color: #ffc107;
+    color: #333;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-confirmed {
+    background-color: #28a745;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-checked-in {
+    background-color: #17a2b8;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-checked-out {
+    background-color: #6c757d;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-cancelled {
+    background-color: #dc3545;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-no-show {
+    background-color: #343a40;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.booking-details ul {
+    margin: 5px 0 10px 20px;
+    padding: 0;
+}
+
+.booking-details li {
+    margin: 3px 0;
+    color: #666;
+}
+
+.acheive-booking:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.acheive-booking:disabled:hover {
+    background-color: #ccc;
+}
